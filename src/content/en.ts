@@ -1,10 +1,17 @@
 // src/content/en.ts
+import ltgReadme from "./projects/ltg.md?raw";
+
+export type MetricItem = {
+  value: string;
+  label: string;
+  detail?: string;
+};
+
 export type ExperienceItem = {
   company: string;
   role: string;
   period: string;
   summary: string;
-  current?: boolean;
 };
 
 export type CaseStudy = {
@@ -19,14 +26,20 @@ export type CaseStudy = {
 
 export const profile = {
   name: "Thiago Watanabe",
-  role: "Tech Lead | .NET, C# and AWS",
+  role: "Senior Software Engineer | .NET, C# and AWS",
   location: "São Paulo, Brazil",
   headline:
     "16 years building retail and loyalty systems, from part-time junior to technical lead.",
   summary:
-    "Software developer for 18 years, 16 of them at the same company. Most of my career was spent building and evolving loyalty and CRM systems for retail: products that run in live store operations and demand availability, volume and integration.",
+    "Software developer for 18 years, 16 of them at Bnex, progressing from part-time junior developer to Tech Lead. Most of my career was spent building and evolving retail loyalty and CRM platforms running in live store operations — supporting 170+ retailers, 120M+ registered consumers, and 500K–1M+ daily transactions.",
   summaryExtra:
     "My core stack is .NET/C#, AWS and PostgreSQL. Over the last five years my focus moved from isolated code to the decisions that hold a product together: domain modeling, API design, distributed systems architecture and modernization of legacy codebases.",
+  metrics: [
+    { value: "18 yrs", label: "Software engineering", detail: "16 years at Bnex" },
+    { value: "170+", label: "Retailers served", detail: "Chains up to 454 stores" },
+    { value: "120M+", label: "Registered consumers" },
+    { value: "500K–1M+", label: "Daily transactions" },
+  ] satisfies MetricItem[],
   stack: [
     "C#",
     ".NET",
@@ -39,7 +52,7 @@ export const profile = {
     "Docker",
   ],
   contact: {
-    email: "thiagowatanabe@gmail.com",
+    email: "thiagowatanabe1@gmail.com",
     github: "https://github.com/thiagowatanabe",
     linkedin: "https://www.linkedin.com/in/thiago-watanabe",
   },
@@ -58,7 +71,7 @@ export const experience: ExperienceItem[] = [
     role: "Tech Lead",
     period: "Jan 2020 — Feb 2025",
     summary:
-      "Technical lead for ZoOmBox, a retail loyalty platform with kiosk, consumer app and campaign console. Architecture decisions, coding standards, code review and the development team. C# MVC, Java, Python, ReactJS, PostgreSQL, Oracle, AWS.",
+      "Technical lead for ZoOmBox, a retail loyalty platform (self-service kiosk, consumer app, and campaign console) serving 170+ retailers (chains up to 454 stores), 120M+ registered consumers, and 500K–1M+ daily transactions. Led a cross-functional squad of 4 engineers (3 developers and 1 QA) alongside the Product Owner and spearheaded the migration of legacy on-premise systems to AWS (Lambda, S3, SQS, API Gateway) across 170+ retail environments with zero-downtime releases. C# MVC, Python, ReactJS, PostgreSQL, AWS (DDD, Clean Architecture, Vertical Slice).",
   },
   {
     company: "Bnex",
@@ -74,13 +87,14 @@ export const cases: CaseStudy[] = [
     title: "ZoOmBox: modernizing a live loyalty platform",
     tag: "Architecture",
     context:
-      "Multi-tenant platform used by retail chains, with self-service kiosk, consumer app and campaign console running on a legacy C# MVC codebase.",
+      "Multi-tenant platform serving 170+ retailers (chains up to 454 stores), 120M+ registered consumers, and 500K–1M+ daily transactions across self-service kiosk, consumer app, and campaign console on a legacy C# MVC codebase.",
     constraint: "No window for a rewrite. Store operations ran seven days a week.",
     decision:
       "Incremental modernization, isolating domain boundaries by layer before replacing the database, instead of a full rewrite.",
     tradeoff:
       "Two coding standards coexisted for 18 months, with real onboarding cost for the team.",
-    result: undefined,
+    result:
+      "Migrated legacy on-premise workloads to AWS (Lambda, S3, SQS, API Gateway), eliminating deployment bottlenecks across 170+ retail environments and enabling scalable, zero-downtime cloud releases while sustaining 500K–1M+ daily transactions.",
   },
 ];
 
@@ -106,22 +120,33 @@ export const education: EducationItem[] = [
 ];
 
 export type ProjectItem = {
+  slug: string;
   name: string;
   repo: string;
   stack: string[];
   summary: string;
   year?: string;
-  image?: string;
+  readme: string;
 };
 
-// Substitua pelos repositórios reais. Não publique com exemplo.
 export const projects: ProjectItem[] = [
   {
-    name: "DriveMediaDedup",
-    repo: "https://github.com/thiagowatanabe/DriveMediaDedup",
-    stack: [".NET 10", "C#", "Google Drive API", "AWS S3", "Octokit"],
+    slug: "ltg",
+    name: "LTG Representações — Omnichannel Commerce Platform",
+    repo: "https://github.com/thiagowatanabe/ltg",
+    stack: [
+      ".NET 10",
+      "C#",
+      "Next.js 15",
+      "React 19",
+      "PostgreSQL 16",
+      "Redis 7",
+      "SignalR",
+      "Docker",
+    ],
     summary:
-      "Console tool that migrates a Google Drive media archive to S3: downloads files, removes duplicate images by SHA256 hash, compresses the unique set, uploads the archive and only then deletes the originals.",
+      "Full-stack omnichannel B2B & B2C commerce platform unifying an SSR/ISR storefront, back-office CRM with counter POS, Mercado Pago checkout, Mercado Livre & Shopee integrations, real-time SignalR analytics, and atomic inventory.",
     year: "2026",
+    readme: ltgReadme,
   },
 ];

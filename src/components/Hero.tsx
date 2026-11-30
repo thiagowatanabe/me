@@ -25,7 +25,7 @@ export function Hero() {
           <a
             href={profile.contact.linkedin}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="rounded-md border border-white/15 px-5 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-white/30 hover:text-white"
           >
             LinkedIn
@@ -37,6 +37,24 @@ export function Hero() {
             Email
           </a>
         </div>
+
+        <dl className="mt-14 grid grid-cols-2 gap-6 border-t border-white/10 pt-10 sm:grid-cols-4">
+          {profile.metrics.map((metric) => (
+            <div key={metric.label} className="flex flex-col">
+              <dt className="order-2 mt-1 text-xs uppercase tracking-wider text-slate-400">
+                {metric.label}
+              </dt>
+              <dd className="order-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                {metric.value}
+              </dd>
+              {metric.detail && (
+                <dd className="order-3 mt-1 text-xs text-slate-500">
+                  {metric.detail}
+                </dd>
+              )}
+            </div>
+          ))}
+        </dl>
       </div>
     </header>
   );

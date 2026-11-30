@@ -16,14 +16,12 @@ function prefersReducedMotion() {
 
 export function ProjectCard({ project }: { project: ProjectItem }) {
   return (
-    <article className="flex h-full flex-col rounded-xl border border-white/10 bg-ink-900/60 p-6">
+    <article className="group relative flex h-full flex-col rounded-xl border border-white/10 bg-ink-900/60 p-6 transition-colors hover:border-accent-400/40">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-lg font-medium text-white">
           <a
-            href={project.repo}
-            target="_blank"
-            rel="noreferrer"
-            className="transition-colors hover:text-accent-400"
+            href={`#/projects/${project.slug}`}
+            className="transition-colors after:absolute after:inset-0 hover:text-accent-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-500"
           >
             {project.name}
           </a>
@@ -47,6 +45,20 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
           </li>
         ))}
       </ul>
+
+      <div className="mt-5 flex items-center justify-between border-t border-white/5 pt-4">
+        <span className="text-xs font-medium text-accent-400 transition-transform group-hover:translate-x-0.5">
+          Read full README →
+        </span>
+        <a
+          href={project.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative z-10 text-xs text-slate-400 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-500"
+        >
+          GitHub ↗
+        </a>
+      </div>
     </article>
   );
 }
@@ -56,14 +68,18 @@ export function ProjectCarousel({ projects }: { projects: ProjectItem[] }) {
   const [current, setCurrent] = useState(0);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const [hasOverflow, setHasOverflow] = useState(false);
+  const [playing, setPlaying] = useState(
+    () => projects.length > 1 && !prefersReducedMotion(),
+  );
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
 
   const isSingle = projects.length <= 1;
+  const interactive = !isSingle && hasOverflow;
   const autoplayActive =
-    playing && !isSingle && !hovered && !focused && pageVisible;
+    playing && interactive && !hovered && !focused && pageVisible;
 
   const scrollToIndex = useCallback((index: number) => {
     const track = trackRef.current;
@@ -82,12 +98,6 @@ export function ProjectCarousel({ projects }: { projects: ProjectItem[] }) {
       behavior: prefersReducedMotion() ? "auto" : "smooth",
     });
   }, []);
-
-  useEffect(() => {
-    if (isSingle) return;
-    if (prefersReducedMotion()) return;
-    setPlaying(true);
-  }, [isSingle]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -113,6 +123,7 @@ export function ProjectCarousel({ projects }: { projects: ProjectItem[] }) {
       setCurrent(bestIndex);
       setAtStart(track.scrollLeft <= 1);
       setAtEnd(track.scrollLeft >= track.scrollWidth - track.clientWidth - 1);
+      setHasOverflow(track.scrollWidth > track.clientWidth + 1);
     };
 
     const schedule = () => {
@@ -133,16 +144,13 @@ export function ProjectCarousel({ projects }: { projects: ProjectItem[] }) {
 
   useEffect(() => {
     if (!autoplayActive) return;
-    const track = trackRef.current;
-    if (!track) return;
 
-    const id = window.setInterval(() => {
-      const last = projects.length - 1;
-      scrollToIndex(current >= last ? 0 : current + 1);
+    const id = window.setTimeout(() => {
+      scrollToIndex(atEnd ? 0 : current + 1);
     }, AUTOPLAY_MS);
 
-    return () => window.clearInterval(id);
-  }, [autoplayActive, current, projects.length, scrollToIndex]);
+    return () => window.clearTimeout(id);
+  }, [autoplayActive, atEnd, current, scrollToIndex]);
 
   useEffect(() => {
     const onVisibility = () => setPageVisible(!document.hidden);
@@ -151,6 +159,7 @@ export function ProjectCarousel({ projects }: { projects: ProjectItem[] }) {
   }, []);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLUListElement>) => {
+    if (!interactive) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
     scrollToIndex(event.key === "ArrowRight" ? current + 1 : current - 1);
@@ -158,6 +167,9 @@ export function ProjectCarousel({ projects }: { projects: ProjectItem[] }) {
 
   return (
     <div
+      role={interactive ? "region" : undefined}
+      aria-roledescription={interactive ? "carousel" : undefined}
+      aria-label={interactive ? "Projects carousel" : undefined}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocusCapture={() => setFocused(true)}
@@ -170,9 +182,8 @@ export function ProjectCarousel({ projects }: { projects: ProjectItem[] }) {
       <ul
         ref={trackRef}
         onKeyDown={handleKeyDown}
-        tabIndex={isSingle ? -1 : 0}
-        aria-label={isSingle ? undefined : "Projects carousel"}
-        aria-roledescription={isSingle ? undefined : "carousel"}
+        tabIndex={interactive ? 0 : -1}
+        aria-label={interactive ? "Projects" : undefined}
         className="flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto scroll-smooth pb-2 motion-reduce:scroll-auto [scrollbar-width:none] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-500 [&::-webkit-scrollbar]:hidden"
       >
         {projects.map((project) => (
@@ -185,7 +196,7 @@ export function ProjectCarousel({ projects }: { projects: ProjectItem[] }) {
         ))}
       </ul>
 
-      {!isSingle && (
+      {interactive && (
         <div className="mt-4 flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             {projects.map((project, index) => (
@@ -195,7 +206,7 @@ export function ProjectCarousel({ projects }: { projects: ProjectItem[] }) {
                 onClick={() => scrollToIndex(index)}
                 aria-label={`Go to project ${index + 1}: ${project.name}`}
                 aria-current={index === current ? "true" : undefined}
-                className={`h-1.5 rounded-full transition-all ${
+                className={`h-1.5 rounded-full transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-500 ${
                   index === current
                     ? "w-6 bg-accent-400"
                     : "w-1.5 bg-white/25 hover:bg-white/50"
@@ -211,7 +222,7 @@ export function ProjectCarousel({ projects }: { projects: ProjectItem[] }) {
               aria-label={
                 playing ? "Pause automatic rotation" : "Start automatic rotation"
               }
-              className="rounded-md border border-white/10 p-2 text-slate-300 transition hover:border-white/25 hover:text-white"
+              className="rounded-md border border-white/10 p-2 text-slate-300 transition hover:border-white/25 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-500"
             >
               {playing ? (
                 <svg
@@ -240,7 +251,7 @@ export function ProjectCarousel({ projects }: { projects: ProjectItem[] }) {
               onClick={() => scrollToIndex(current - 1)}
               disabled={atStart}
               aria-label="Previous project"
-              className="rounded-md border border-white/10 p-2 text-slate-300 transition hover:border-white/25 hover:text-white disabled:opacity-30"
+              className="rounded-md border border-white/10 p-2 text-slate-300 transition hover:border-white/25 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-500 disabled:opacity-30"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -263,7 +274,7 @@ export function ProjectCarousel({ projects }: { projects: ProjectItem[] }) {
               onClick={() => scrollToIndex(current + 1)}
               disabled={atEnd}
               aria-label="Next project"
-              className="rounded-md border border-white/10 p-2 text-slate-300 transition hover:border-white/25 hover:text-white disabled:opacity-30"
+              className="rounded-md border border-white/10 p-2 text-slate-300 transition hover:border-white/25 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-500 disabled:opacity-30"
             >
               <svg
                 viewBox="0 0 24 24"

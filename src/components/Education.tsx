@@ -8,7 +8,7 @@ export function EducationSection() {
       <ol className="space-y-8">
         {education.map((item) => (
           <li
-            key={item.institution}
+            key={`${item.institution}-${item.degree}-${item.period}`}
             className="grid gap-2 sm:grid-cols-[180px_1fr] sm:gap-8"
           >
             <div className="text-sm text-slate-500">{item.period}</div>

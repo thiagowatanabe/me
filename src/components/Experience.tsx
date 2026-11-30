@@ -8,7 +8,7 @@ export function ExperienceSection() {
       <ol className="space-y-12">
         {experience.map((item) => (
           <li
-            key={`${item.company}-${item.role}`}
+            key={`${item.company}-${item.role}-${item.period}`}
             className="grid gap-3 sm:grid-cols-[180px_1fr] sm:gap-8"
           >
             <div className="text-sm text-slate-500">{item.period}</div>
