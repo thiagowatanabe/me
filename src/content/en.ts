@@ -64,7 +64,7 @@ export const experience: ExperienceItem[] = [
     role: "Founder & Full-Stack Engineer",
     company: "ConectaLab",
     companyUrl: "https://conectalab.com.br",
-    period: "2025 — Present",
+    period: "2026 — Present",
     location: "Brazil · Remote",
     summary:
       "Software engineering and automation studio focused on high-performance web applications, intelligent workflows, and cloud infrastructure.",
