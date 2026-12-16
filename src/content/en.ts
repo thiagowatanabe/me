@@ -8,10 +8,21 @@ export type MetricItem = {
 };
 
 export type ExperienceItem = {
+  id: string;
   company: string;
+  companyUrl?: string;
   role: string;
   period: string;
+  location?: string;
   summary: string;
+  highlights: string[];
+  stack: string[];
+};
+
+export type StackGroup = {
+  id: string;
+  label: string;
+  items: string[];
 };
 
 export type CaseStudy = {
@@ -40,17 +51,6 @@ export const profile = {
     { value: "120M+", label: "Registered consumers" },
     { value: "500K–1M+", label: "Daily transactions" },
   ] satisfies MetricItem[],
-  stack: [
-    "C#",
-    ".NET",
-    "AWS",
-    "PostgreSQL",
-    "SQL Server",
-    "Oracle",
-    "React",
-    "Python",
-    "Docker",
-  ],
   contact: {
     email: "thiagowatanabe1@gmail.com",
     github: "https://github.com/thiagowatanabe",
@@ -60,25 +60,141 @@ export const profile = {
 
 export const experience: ExperienceItem[] = [
   {
-    company: "Rock Encantech",
+    id: "conectalab",
+    role: "Founder & Full-Stack Engineer",
+    company: "ConectaLab",
+    companyUrl: "https://conectalab.com.br",
+    period: "2025 — Present",
+    location: "Brazil · Remote",
+    summary:
+      "Software engineering and automation studio focused on high-performance web applications, intelligent workflows, and cloud infrastructure.",
+    highlights: [
+      "Architected and built modern web applications and bilingual (PT/EN) landing pages using Next.js, React, TypeScript, and Tailwind CSS.",
+      "Deployed and managed production environments on Linux VPS servers with Docker containerization, Caddy reverse proxy (automated SSL), and CI/CD pipelines via GitHub Actions.",
+      "Built commercial automations and API/webhook integrations connecting customer channels (WhatsApp) with operational workflows.",
+    ],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "Docker",
+      "GitHub Actions",
+      "Caddy",
+      "Linux VPS",
+    ],
+  },
+  {
+    id: "ltg-project",
+    role: "Software & Infrastructure Engineer",
+    company: "LTG Representações",
+    companyUrl: "https://ltgrepresentacoes.com.br/",
+    period: "2025 — Present",
+    location: "Production Project",
+    summary:
+      "Development and operation of a digital platform and integrated commercial catalog in a containerized environment.",
+    highlights: [
+      "Structured the web application focusing on performance, seamless navigation, and direct conversion to sales channels.",
+      "Configured server infrastructure, domain routing, HTTPS certificates, and container isolation for continuous production stability.",
+    ],
+    stack: ["Web Architecture", "Docker", "SSL/HTTPS", "DNS", "UI/UX"],
+  },
+  {
+    id: "rock-encantech",
     role: "Development Specialist",
+    company: "Rock Encantech",
     period: "Mar 2025 — Oct 2026",
+    location: "Brazil",
     summary:
-      "Maintenance and evolution of the loyalty CRM used by retailers to run their own relationship programs. Backend in .NET Core, AWS integrations, and support of the product in live store operations.",
+      "Maintenance and evolution of the loyalty CRM used by retailers to run their own relationship programs.",
+    highlights: [
+      "Evolved backend services in .NET Core supporting retail relationship programs in live store operations.",
+      "Built and maintained AWS integrations to sustain day-to-day operational reliability.",
+    ],
+    stack: [".NET Core", "C#", "AWS", "Loyalty CRM"],
   },
   {
-    company: "Bnex",
+    id: "bnex-tech-lead",
     role: "Tech Lead",
+    company: "Bnex",
     period: "Jan 2020 — Feb 2025",
+    location: "Brazil",
     summary:
-      "Technical lead for ZoOmBox, a retail loyalty platform (self-service kiosk, consumer app, and campaign console) serving 170+ retailers (chains up to 454 stores), 120M+ registered consumers, and 500K–1M+ daily transactions. Led a cross-functional squad of 4 engineers (3 developers and 1 QA) alongside the Product Owner and spearheaded the migration of legacy on-premise systems to AWS (Lambda, S3, SQS, API Gateway) across 170+ retail environments with zero-downtime releases. C# MVC, Python, ReactJS, PostgreSQL, AWS (DDD, Clean Architecture, Vertical Slice).",
+      "Technical lead for ZoOmBox, a retail loyalty platform (self-service kiosk, consumer app, and campaign console) serving 170+ retailers (chains up to 454 stores), 120M+ registered consumers, and 500K–1M+ daily transactions.",
+    highlights: [
+      "Led a cross-functional squad of 4 engineers (3 developers and 1 QA) alongside the Product Owner.",
+      "Spearheaded the migration of legacy on-premise systems to AWS (Lambda, S3, SQS, API Gateway) across 170+ retail environments with zero-downtime releases.",
+      "Applied DDD, Clean Architecture, and Vertical Slice patterns to evolve multi-tenant loyalty services in live store operations.",
+    ],
+    stack: [
+      "C#",
+      ".NET",
+      "Python",
+      "React",
+      "PostgreSQL",
+      "AWS",
+      "DDD",
+      "Clean Architecture",
+    ],
   },
   {
-    company: "Bnex",
+    id: "bnex-developer",
     role: "Software Developer",
+    company: "Bnex",
     period: "Jan 2009 — Dec 2019",
+    location: "Brazil",
     summary:
-      "Built and maintained loyalty and CRM systems for retail: ZoOmBox, GVendas, Fideleco/Kontenta and Communicator. C#, ASP.NET MVC, Windows Forms, SQL Server, PostgreSQL, Oracle.",
+      "Built and maintained loyalty and CRM systems for retail operations across an 11-year progression from part-time junior developer.",
+    highlights: [
+      "Developed and evolved core retail loyalty and CRM products including ZoOmBox, GVendas, Fideleco/Kontenta, and Communicator.",
+      "Maintained enterprise web, backend, and desktop workloads across C#, ASP.NET MVC, Windows Forms, and relational databases (SQL Server, PostgreSQL, Oracle).",
+    ],
+    stack: [
+      "C#",
+      "ASP.NET MVC",
+      "Windows Forms",
+      "SQL Server",
+      "PostgreSQL",
+      "Oracle",
+    ],
+  },
+];
+
+export const stackGroups: StackGroup[] = [
+  {
+    id: "backend",
+    label: "Backend & Architecture",
+    items: [
+      "C#",
+      ".NET",
+      "Python",
+      "SignalR",
+      "DDD",
+      "Clean Architecture",
+      "APIs & Webhooks",
+    ],
+  },
+  {
+    id: "frontend",
+    label: "Frontend & Web",
+    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "UI/UX"],
+  },
+  {
+    id: "data",
+    label: "Data & Messaging",
+    items: ["PostgreSQL", "SQL Server", "Oracle", "Redis", "AWS SQS"],
+  },
+  {
+    id: "cloud",
+    label: "Cloud, DevOps & Automation",
+    items: [
+      "AWS (Lambda, S3, API Gateway)",
+      "Docker",
+      "Linux VPS",
+      "Caddy",
+      "GitHub Actions",
+      "SSL/HTTPS & DNS",
+    ],
   },
 ];
 
