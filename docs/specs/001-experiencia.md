@@ -51,8 +51,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: "ConectaLab",
     companyUrl: "[https://conectalab.com.br](https://conectalab.com.br)",
     period: {
-      pt: "2025 — Presente",
-      en: "2025 — Present",
+      pt: "2026 — Presente",
+      en: "2026 — Present",
     },
     location: {
       pt: "Brasil · Remoto",
@@ -79,22 +79,22 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "ltg-project",
     role: {
-      pt: "Engenheiro de Software & Infraestrutura",
-      en: "Software & Infrastructure Engineer",
+      pt: "Engenheiro de Software & Infraestrutura (Projeto / Contrato)",
+      en: "Software & Infrastructure Engineer (Contract Project)",
     },
     company: "LTG Representações",
-    companyUrl: "[https://ltgrepresentacoes.com.br](https://ltgrepresentacoes.com.br)",
+    companyUrl: "https://ltgrepresentacoes.com.br",
     period: {
-      pt: "2025 — Presente",
-      en: "2025 — Present",
+      pt: "2026",
+      en: "2026",
     },
     location: {
-      pt: "Projeto em Produção",
-      en: "Production Project",
+      pt: "Projeto de Curta Duração · Em Produção",
+      en: "Short-Term Contract · Live in Production",
     },
     summary: {
-      pt: "Desenvolvimento e operação de plataforma digital e catálogo comercial integrado em ambiente containerizado.",
-      en: "Development and operation of a digital platform and integrated commercial catalog in a containerized environment.",
+      pt: "Desenvolvimento e implantação de plataforma digital e catálogo comercial integrado em ambiente containerizado, entregue sob escopo e prazo definidos.",
+      en: "Development and deployment of a digital platform and integrated commercial catalog in a containerized environment, delivered within a defined contract scope.",
     },
     highlights: {
       pt: [

@@ -86,13 +86,13 @@ export const experience: ExperienceItem[] = [
   },
   {
     id: "ltg-project",
-    role: "Software & Infrastructure Engineer",
+    role: "Software & Infrastructure Engineer (Contract Project)",
     company: "LTG Representações",
     companyUrl: "https://ltgrepresentacoes.com.br/",
-    period: "2025 — Present",
-    location: "Production Project",
+    period: "2026",
+    location: "Short-Term Contract · Live in Production",
     summary:
-      "Development and operation of a digital platform and integrated commercial catalog in a containerized environment.",
+      "Development and deployment of a digital platform and integrated commercial catalog in a containerized environment, delivered within a defined contract scope.",
     highlights: [
       "Structured the web application focusing on performance, seamless navigation, and direct conversion to sales channels.",
       "Configured server infrastructure, domain routing, HTTPS certificates, and container isolation for continuous production stability.",
